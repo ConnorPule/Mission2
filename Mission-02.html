@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeRPG</title>
+    <link rel="stylesheet" href="Mission-02.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>LifeRPG</h1>
+
+        <!-- STATS -->
+        <div class="panel">
+            <h2>Hunter Stats</h2>
+
+            <p>Level: <span id="level">1</span></p>
+            <p>XP: <span id="xp">0</span> / <span id="maxXp">100</span></p>
+            <p>Gold: <span id="gold">0</span></p>
+            <p>Rank: <span id="rank">E-Class</span></p>
+            
+        <div class="statsContainer">
+
+    <div class="statRow">
+        <button class="statBtn" onclick="decreaseStat('strength')">-</button>
+
+        <p>
+            Strength:
+            <span id="strength">5</span>
+        </p>
+
+        <button class="statBtn" onclick="increaseStat('strength')">+</button>
+    </div>
+
+    <div class="statRow">
+        <button class="statBtn" onclick="decreaseStat('agility')">-</button>
+
+        <p>
+            Agility:
+            <span id="agility">5</span>
+        </p>
+
+        <button class="statBtn" onclick="increaseStat('agility')">+</button>
+    </div>
+
+    <div class="statRow">
+        <button class="statBtn" onclick="decreaseStat('vitality')">-</button>
+
+        <p>
+            Vitality:
+            <span id="vitality">5</span>
+        </p>
+
+        <button class="statBtn" onclick="increaseStat('vitality')">+</button>
+    </div>
+
+    <div class="statRow">
+        <button class="statBtn" onclick="decreaseStat('intelligence')">-</button>
+
+        <p>
+            Intelligence:
+            <span id="intelligence">5</span>
+        </p>
+
+        <button class="statBtn" onclick="increaseStat('intelligence')">+</button>
+    </div>
+
+    <div class="statRow">
+        <button class="statBtn" onclick="decreaseStat('sense')">-</button>
+
+        <p>
+            Sense:
+            <span id="sense">5</span>
+        </p>
+
+        <button class="statBtn" onclick="increaseStat('sense')">+</button>
+    </div>
+
+    </div>
+
+    <hr>
+
+        <p>Remaining Points:<span id="statPoints">0</span></p>
+
+        <button id="confirmBtn" onclick="confirmStats()" style="display: none;">Confirm Changes</button>
+
+        <button onclick="resetStats()">Reset Stats (500 Gold)</button>
+
+    </div>
+
+        <!-- QUESTS -->
+        <!-- QUESTS -->
+<div class="panel">
+
+    <h2>Daily Quests</h2>
+
+    <!-- WORKOUT -->
+    <button onclick="toggleMenu('workoutMenu')">
+        Workout Quests
+    </button>
+
+    <div id="workoutMenu" style="display: none;">
+
+        <button class="questBtn"
+                onclick="completeQuest(20, 15, this)">
+
+            <div class="questFill"></div>
+
+            <span class="questText">
+                20 Pushups (+20 XP / +15 Gold)
+            </span>
+
+        </button>
+
+        <button class="questBtn"
+                onclick="completeQuest(20, 15, this)">
+
+            <div class="questFill"></div>
+
+            <span class="questText">
+                20 Sit Ups (+20 XP / +15 Gold)
+            </span>
+
+        </button>
+
+        <button class="questBtn"
+                onclick="completeQuest(20, 15, this)">
+
+            <div class="questFill"></div>
+
+            <span class="questText">
+                20 Squats (+20 XP / +15 Gold)
+            </span>
+
+        </button>
+
+        <button class="questBtn"
+                onclick="completeQuest(25, 20, this)">
+
+            <div class="questFill"></div>
+
+            <span class="questText">
+                Go for a 2km Walk (+25 XP / +20 Gold)
+            </span>
+
+        </button>
+
+    </div>
+
+    <!-- STUDY -->
+    <button onclick="toggleMenu('studyMenu')">
+        Study Quests
+    </button>
+
+    <div id="studyMenu" style="display: none;">
+
+        <button class="questBtn"
+                onclick="completeQuest(15, 10, this)">
+
+            <div class="questFill"></div>
+
+            <span class="questText">
+                Read 10 pages of a Book (+15 XP / +10 Gold)
+            </span>
+
+        </button>
+
+        <button class="questBtn"
+                onclick="completeQuest(30, 40, this)">
+
+            <div class="questFill"></div>
+
+            <span class="questText">
+                Review one Days video (+30 XP / +40 Gold)
+            </span>
+
+        </button>
+
+
+        <button class="questBtn"
+                onclick="completeQuest(25, 20, this)">
+
+            <div class="questFill"></div>
+
+            <span class="questText">
+                Work on Twine Game for 1 hour (+25 XP / +20 Gold)
+            </span>
+
+        </button>
+
+
+        <button class="questBtn"
+                onclick="completeQuest(25, 20, this)">
+
+            <div class="questFill"></div>
+
+            <span class="questText">
+                Study C++ for 1 hour (+25 XP / +20 Gold)
+            </span>
+
+        </button>
+
+
+        <button class="questBtn"
+                onclick="completeQuest(25, 20, this)">
+
+            <div class="questFill"></div>
+
+            <span class="questText">
+                Work on Mission for 1 hour (+25 XP / +20 Gold)
+            </span>
+
+        </button>
+
+
+        <button class="questBtn"
+                onclick="completeQuest(15, 10, this)">
+
+            <div class="questFill"></div>
+
+            <span class="questText">
+                Learn a New Skill (+15 XP / +10 Gold)
+            </span>
+
+        </button>
+
+
+    </div>
+
+    <!-- CHORES -->
+    <button onclick="toggleMenu('choreMenu')">
+        Chore Quests
+    </button>
+
+    <div id="choreMenu" style="display: none;">
+
+        <button class="questBtn"
+                onclick="completeQuest(10, 5, this)">
+
+            <div class="questFill"></div>
+
+            <span class="questText">
+                Clean Your Desk (+10 XP / +5 Gold)
+            </span>
+
+        </button>
+
+
+        <button class="questBtn"
+                onclick="completeQuest(10, 5, this)">
+
+            <div class="questFill"></div>
+
+            <span class="questText">
+                Wash Dishes (+10 XP / +5 Gold)
+            </span>
+
+        </button>
+
+        <button class="questBtn"
+                onclick="completeQuest(15, 10, this)">
+
+            <div class="questFill"></div>
+
+            <span class="questText">
+                Vaccuum Floor (+15 XP / +10 Gold)
+            </span>
+
+        </button>
+
+        <button class="questBtn"
+                onclick="completeQuest(15, 10, this)">
+
+            <div class="questFill"></div>
+
+            <span class="questText">
+                Take Out The Rubbish (+15 XP / +10 Gold)
+            </span>
+
+        </button>
+
+        <button class="questBtn"
+                onclick="completeQuest(25, 15, this)">
+
+            <div class="questFill"></div>
+
+            <span class="questText">
+                Laundry (+25 XP / +15 Gold)
+            </span>
+
+        </button>
+
+        <button class="questBtn"
+                onclick="completeQuest(40, 40, this)">
+
+            <div class="questFill"></div>
+
+            <span class="questText">
+                Organize Entire Room (+40 XP / +40 Gold)
+            </span>
+
+        </button>
+
+    </div>
+
+    <p id="questTimer" style="display: none;">
+        Quests reset in: 12:00:00
+    </p>
+
+</div>
+
+        <!-- SHOP -->
+        <div class="panel">
+            <h2>Shop</h2>
+
+            <button onclick="buyItem('Sword', 100)">
+                Buy Sword (-100 Gold)
+            </button>
+
+            <button onclick="buyItem('Potion', 50)">
+                Buy Potion (-50 Gold)
+            </button>
+        </div>
+
+        <!-- INVENTORY -->
+        <div class="panel">
+            <h2>Inventory</h2>
+
+            <ul id="inventory">
+            </ul>
+        </div>
+
+            <a href="hunt.html"><button>Enter Dungeon</button></a>
+
+            <button onclick="resetGame()">Reset Game</button>
+
+    </div>
+
+    <script src="main.js"></script>
+
+</body>
+</html>

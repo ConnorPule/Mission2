@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeRPG - Dungeon</title>
+
+    <link rel="stylesheet" href="Mission-02.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Dungeon Gate</h1>
+
+        <!-- PLAYER -->
+        <div class="panel">
+            <h2>Hunter Status</h2>
+
+            <p>HP: <span id="playerHp">100</span></p>
+            <p>Mana: <span id="playerMana">100</span></p>
+            <p>Gold: <span id="playerGold">0</span></p>
+        </div>
+
+        <!-- MONSTER -->
+        <div class="panel">
+            <h2>Monster</h2>
+
+            <p>Name: <span id="monsterName">Goblin</span></p>
+            <p>HP: <span id="monsterHp">50</span></p>
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="panel">
+            <h2>Battle Actions</h2>
+
+            <button id="attackBtn">Attack</button>
+            <button id="healBtn">Heal</button>
+        </div>
+
+        <!-- BATTLE LOG -->
+        <div class="panel">
+            <h2>Battle Log</h2>
+
+            <div id="battleLog">
+                Entered the dungeon...
+            </div>
+        </div>
+
+            <a href="Mission-02.html"><button>Return Home</button></a>
+
+    </div>
+
+    <script src="Hunt.js"></script>
+</body>
+</html>

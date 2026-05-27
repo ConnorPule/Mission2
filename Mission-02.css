@@ -1,0 +1,132 @@
+/* BASIC STYLES FOR BACKGROUND, TEXT, AND FONT (BASICALLY UNIVERSAL ON PAGE UNLESS STATED ELSEWHERE)*/
+body {
+    background-color: #0a0a0a;
+    color: white;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+/* CONTAINER TO CENTER CONTENT*/
+.container {
+    max-width: 600px;
+    margin: auto;
+}
+/* HEADER STYLES */
+h1 {
+    text-align: center;
+    color: cyan;
+    margin-bottom: 30px;
+}
+/* PANEL STYLES FOR QUEST AND STATS SECTIONS */
+.panel {
+    background-color: #111827;
+    border: 2px solid cyan;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+/* STATS CONTAINER TO ALIGN STAT ROWS AND POSITION ON PAGE */
+.statsContainer {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    width: fit-content;
+
+    margin-left: auto;
+
+    margin-top: -180px;
+}
+
+.statRow {
+    display: grid;
+
+    grid-template-columns: 30px 140px 30px;
+
+    align-items: center;
+
+    column-gap: 8px;
+}
+/* STAT LABELS TO ALIGN LEFT*/
+.statRow p {
+    margin: 0;
+
+    text-align: right;
+}
+/* STAT VALUES TO ALIGN LEFT*/
+.statBtn {
+    width: 26px;
+    height: 26px;
+
+    padding: 0;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/* QUEST TITLE STYLES */
+h2 {
+    color: cyan;
+}
+/*  BUTTON STYLES FOR ATTACK, HEAL, AND QUEST ACTIONS WITH HOVER EFFECTS */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background-color: #1f2937;
+    color: white;
+    border: 1px solid cyan;
+    cursor: pointer;
+    transition: 0.2s;
+}
+/* DISABLED BUTTON STYLES TO INDICATE COMPLETED QUESTS OR COOLDOWNS WITH A NOT-ALLOWED CURSOR */
+button.completed {
+    background-color: #555;
+    border-color: #777;
+    color: #bbb;
+    cursor: not-allowed;
+}
+
+button:hover {
+    background-color: cyan;
+    color: black;
+}
+/* QUEST BUTTON CONTAINER*/
+.questBtn {
+    position: relative;
+    overflow: hidden;
+}
+/* QUEST FILL EFFECT TO CREATE A PROGRESS BAR OVER THE QUEST BUTTON*/
+.questFill {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 0%;
+    height: 100%;
+
+    background-color: rgba(0, 255, 255, 0.3);
+
+    z-index: 0;
+
+    transition: width 1s linear;
+}
+
+.questText {
+    position: relative;
+    z-index: 1;
+}
+/* DISABLES QUEST BUTTON AND CHANGES APPEARANCE TO INDICATE COOLDOWN */
+.questCooldown {
+    background-color: #444 !important;
+    color: #999 !important;
+    cursor: not-allowed;
+}
+
+ul {
+    padding-left: 20px;
+}
